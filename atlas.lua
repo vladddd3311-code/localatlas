@@ -4,7 +4,6 @@ local function http_request(...) return {Success=false, StatusCode=0, StatusMess
 
 if _G.loading then return end
 _G.loading = true
-if not getthreadidentity or getthreadidentity()<8 then return(cloneref and cloneref(game:GetService("StarterGui")) or game:GetService("StarterGui")):SetCore("SendNotification",{Title="Warning",Text="Your executor is not supported.",Duration=10})end
 
 
 while not game:IsLoaded() do
