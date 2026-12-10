@@ -63948,8 +63948,9 @@ end
 do
 	local playerStats = gameApi:Cache()
 	local userId = playerStats.UserId
-	local loadTime = playerStats.LoadTime
-	if not userId or tonumber(tostring(userId)) ~= userId or not (not (userId <= 0) and not (not loadTime or tonumber(tostring(loadTime)) ~= loadTime or not (not (loadTime < 1.7e9) and not (loadTime > 2e9 or not (not isfunctionhooked(os.time) and not isfunctionhooked(os.date) and not isfunctionhooked(gameApi.ClientStatCache.Get)))))) then
+	if not userId or tonumber(userId) ~= localPlayer.UserId then
+		ui.Notify("Atlas", "Player data is not ready. Rejoin and run again.")
+		_G.loading = nil
 		return
 	end
 	if localPlayer.UserId and localPlayer.UserId > 0 and userId == localPlayer.UserId then
@@ -63970,6 +63971,11 @@ do
 			end
 
 			_G.loading = nil
+			task.delay(15, function()
+				if cfg and not localPlayer:FindFirstChild("Honeycomb") then
+					ui.Notify("Atlas", "Waiting for hive. Claim a hive manually.")
+				end
+			end)
 			claimHive()
 			if not cfg then
 				return
