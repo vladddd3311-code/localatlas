@@ -64081,7 +64081,15 @@ do
 						threads:Add("autodig", function()
 							while RunService.Heartbeat:Wait() do
 								if not state.stop and not state.stopdig then
-									secureCall(gameApi.LocalCollect)
+									local ok = false
+									if type(secureCall) == "function" and type(gameApi.LocalCollect) == "function" then
+										ok = pcall(secureCall, gameApi.LocalCollect)
+									end
+									if not ok then
+										local character = localPlayer.Character
+										local tool = character and character:FindFirstChildOfClass("Tool")
+										if tool then pcall(function() tool:Activate() end) end
+									end
 									task.wait(0.1)
 								end
 							end
