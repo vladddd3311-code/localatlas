@@ -45350,6 +45350,18 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 			["rbxassetid://1442863423"] = "Blue Boost",
 		}
 
+		local buffLookupRetryAt = 0
+		local function getBuffTileSafely(buffName)
+			if os.clock() < buffLookupRetryAt then return nil end
+			local ok, result = pcall(secureCall, gameApi.BuffTile, buffName)
+			if not ok then
+				buffLookupRetryAt = os.clock() + 5
+				warn("[Atlas BuffTile] " .. tostring(result))
+				return nil
+			end
+			return result
+		end
+
 		pickTarget = function(opts)
 			local fallbackToken = nil
 			local bestToken = nil
@@ -45422,7 +45434,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 								buffTimeLeft = nil
 
 								if buffName then
-									buffTile = secureCall(gameApi.BuffTile, buffName)
+									buffTile = getBuffTileSafely(buffName)
 
 									if buffTile then
 										timerStart = buffTile.TimerStart
@@ -45808,7 +45820,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 									buffTimeLeft = nil
 
 									if buffName then
-										buffTile = secureCall(gameApi.BuffTile, buffName)
+										buffTile = getBuffTileSafely(buffName)
 
 										if buffTile then
 											timerStart = buffTile.TimerStart
@@ -46217,7 +46229,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 								buffTimeLeft = nil
 
 								if buffName then
-									buffTile = secureCall(gameApi.BuffTile, buffName)
+									buffTile = getBuffTileSafely(buffName)
 
 									if buffTile then
 										timerStart = buffTile.TimerStart
@@ -46888,7 +46900,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 								buffTimeLeft = nil
 
 								if buffName then
-									buffTile = secureCall(gameApi.BuffTile, buffName)
+									buffTile = getBuffTileSafely(buffName)
 
 									if buffTile then
 										timerStart = buffTile.TimerStart
@@ -47282,7 +47294,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 								buffTimeLeft = nil
 
 								if buffName then
-									buffTile = secureCall(gameApi.BuffTile, buffName)
+									buffTile = getBuffTileSafely(buffName)
 
 									if buffTile then
 										timerStart = buffTile.TimerStart
@@ -47664,7 +47676,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 							buffTimeLeft = nil
 
 							if buffName then
-								buffTile = secureCall(gameApi.BuffTile, buffName)
+								buffTile = getBuffTileSafely(buffName)
 
 								if buffTile then
 									timerStart = buffTile.TimerStart
@@ -48324,7 +48336,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 										buffTimeLeft = nil
 
 										if buffName then
-											buffTile = secureCall(gameApi.BuffTile, buffName)
+											buffTile = getBuffTileSafely(buffName)
 
 											if buffTile then
 												timerStart = buffTile.TimerStart
@@ -48718,7 +48730,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 										buffTimeLeft = nil
 
 										if buffName then
-											buffTile = secureCall(gameApi.BuffTile, buffName)
+											buffTile = getBuffTileSafely(buffName)
 
 											if buffTile then
 												timerStart = buffTile.TimerStart
@@ -49100,7 +49112,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 									buffTimeLeft = nil
 
 									if buffName then
-										buffTile = secureCall(gameApi.BuffTile, buffName)
+										buffTile = getBuffTileSafely(buffName)
 
 										if buffTile then
 											timerStart = buffTile.TimerStart
@@ -49768,7 +49780,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 							buffTimeLeft = nil
 
 							if buffName then
-								buffTile = secureCall(gameApi.BuffTile, buffName)
+								buffTile = getBuffTileSafely(buffName)
 
 								if buffTile then
 									timerStart = buffTile.TimerStart
@@ -50162,7 +50174,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 							buffTimeLeft = nil
 
 							if buffName then
-								buffTile = secureCall(gameApi.BuffTile, buffName)
+								buffTile = getBuffTileSafely(buffName)
 
 								if buffTile then
 									timerStart = buffTile.TimerStart
@@ -50544,7 +50556,7 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 						buffTimeLeft = nil
 
 						if buffName then
-							buffTile = secureCall(gameApi.BuffTile, buffName)
+							buffTile = getBuffTileSafely(buffName)
 
 							if buffTile then
 								timerStart = buffTile.TimerStart
