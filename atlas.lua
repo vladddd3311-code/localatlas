@@ -64079,9 +64079,15 @@ do
 				Farming.AddSwitch("Auto Dig", function(n)
 					if n and not threads:Get("autodig") then
 						threads:Add("autodig", function()
+							local lastErrorAt = 0
 							while RunService.Heartbeat:Wait() do
 								if not state.stop then
-									secureCall(gameApi.LocalCollect)
+									local ok, err = pcall(secureCall, gameApi.LocalCollect)
+									if not ok and os.clock() - lastErrorAt >= 10 then
+										lastErrorAt = os.clock()
+										warn("[Atlas Auto Dig] " .. tostring(err))
+										ui.Notify("Auto Dig", "Collector error. Check console for [Atlas Auto Dig].")
+									end
 									task.wait(0.1)
 								end
 							end
