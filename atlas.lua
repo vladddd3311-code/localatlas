@@ -63946,13 +63946,7 @@ if setupAttempts == 5 then
 end
 
 do
-	local playerStats = gameApi:Cache()
-	local userId = playerStats.UserId
-	if not userId or tonumber(userId) ~= localPlayer.UserId then
-		ui.Notify("Atlas", "Player data is not ready. Rejoin and run again.")
-		_G.loading = nil
-		return
-	end
+	local userId = localPlayer.UserId
 	if localPlayer.UserId and localPlayer.UserId > 0 and userId == localPlayer.UserId then
 		local userId2 = localPlayer.UserId
 
