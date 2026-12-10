@@ -32,11 +32,12 @@ local VirtualUser = getService("VirtualUser")
 local RunService = getService("RunService")
 local Lighting = getService("Lighting")
 
-while true do
-	local loadingScreen = playerGui:FindFirstChild("LoadingScreenGui")
-	local loadingMessage = loadingScreen and loadingScreen:FindFirstChild("LoadingMessage")
-	if loadingScreen and (not loadingMessage or not loadingMessage.Visible) then break end
-	RunService.Heartbeat:Wait()
+local loadingScreen = playerGui:WaitForChild("LoadingScreenGui", 5)
+if loadingScreen then
+	local loadingMessage = loadingScreen:FindFirstChild("LoadingMessage")
+	while loadingMessage and loadingMessage.Parent and loadingMessage.Visible do
+		RunService.Heartbeat:Wait()
+	end
 end
 
 local function getUrl() return "" end
