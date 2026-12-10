@@ -64080,7 +64080,7 @@ do
 					if n and not threads:Get("autodig") then
 						threads:Add("autodig", function()
 							while RunService.Heartbeat:Wait() do
-								if not state.stop and not state.stopdig then
+								if not state.stop then
 									secureCall(gameApi.LocalCollect)
 									task.wait(0.1)
 								end
