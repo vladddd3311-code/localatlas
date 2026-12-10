@@ -1055,12 +1055,12 @@ gameApi.SetupSecureCall = function()
 			threadCount += 1
 
 			threads.list[threadCount] = task.spawn(function(...)
-				setthreadidentity(5)
-
 				Z, p = pcall(function(...)
+					if type(setthreadidentity) == "function" then
+						setthreadidentity(5)
+					end
 					return table.pack(n(...))
 				end, ...)
-
 				q = true
 			end, ...)
 
