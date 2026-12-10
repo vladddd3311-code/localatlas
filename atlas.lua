@@ -63932,16 +63932,28 @@ if isfile("atlasplanters-" .. localPlayer.Name .. ".json") then
 	end
 end
 
-local setupAttempts = 0
-
-while not (not (setupAttempts < 5) or not (not pcall(gameApi.SetupSecureCall) or not pcall(gameApi.Setup, gameApi))) do
-	task.wait(0.1)
-	setupAttempts += 1
+local setupError
+local setupOk = false
+for attempt = 1, 5 do
+    local secureOk, secureError = pcall(gameApi.SetupSecureCall)
+    if secureOk then
+        local apiOk, apiError = pcall(gameApi.Setup, gameApi)
+        if apiOk then
+            setupOk = true
+            break
+        end
+        setupError = apiError
+    else
+        setupError = secureError
+    end
+    task.wait(0.1)
 end
-
-if setupAttempts == 5 then
-	local StarterGui = getService("StarterGui")
-	return StarterGui:SetCore("SendNotification", { Title = "Warning", Text = "Your executor is not supported.", Duration = 10 })
+if not setupOk then
+    local detail = tostring(setupError or "unknown error")
+    warn("[Atlas] Initialization failed: " .. detail)
+    ui.Notify("Atlas setup error", detail)
+    _G.loading = nil
+    return
 end
 
 do
