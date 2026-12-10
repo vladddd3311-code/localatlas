@@ -64171,7 +64171,7 @@ do
 						local n, q = pcall(function()
 							local P = require(ReplicatedStorage.LocalFX).ClientRun
 
-							if not isfunctionhooked(P) then
+							if false then -- LocalFX hook disabled to avoid recursive execution
 								local u
 
 								u = hookfunction(P, newcclosure(function(...)
@@ -65955,7 +65955,7 @@ which bees and get all 3 targets if
 						local n, q = pcall(function()
 							local y = require(ReplicatedStorage.LocalFX).ClientRun
 
-							if not isfunctionhooked(y) then
+							if false then -- LocalFX hook disabled to avoid recursive execution
 								local P
 
 								P = hookfunction(y, newcclosure(function(...)
@@ -66837,7 +66837,7 @@ Are you sure you want to enable it?]])
 
 							local o = require(ReplicatedStorage.LocalFX).ClientRun
 
-							if not isfunctionhooked(o) then
+							if false then -- LocalFX hook disabled to avoid recursive execution
 								local l
 
 								l = hookfunction(o, function(...)
@@ -66864,7 +66864,7 @@ Are you sure you want to enable it?]])
 						local n, p = pcall(function()
 							local O = require(ReplicatedStorage.LocalFX).ClientRun
 
-							if not isfunctionhooked(O) then
+							if false then -- LocalFX hook disabled to avoid recursive execution
 								local P
 
 								P = hookfunction(O, function(...)
